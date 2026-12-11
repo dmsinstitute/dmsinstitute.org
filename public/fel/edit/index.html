@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Edit FEL · DMS Institute</title>
+  <meta name="description" content="Edit the FEL Precision Dictionary. Google-gated. Not physical_validation.">
+  <link rel="stylesheet" href="/css/site.css">
+  <link rel="stylesheet" href="/css/fel.css">
+</head>
+<body class="fel-app dict-app">
+  <header class="top">
+    <a class="brand" href="/">DMS Institute</a>
+    <span class="ver">editor</span>
+    <span class="ver" id="dictOk">—</span>
+    <span class="ver" id="dictOrigin">—</span>
+    <span class="ver" id="dictSha">sha —</span>
+    <span class="spacer"></span>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/fel/">FEL</a>
+      <a href="/fel/llm/">LLM</a>
+      <a href="/fel/edit/" aria-current="page">Edit</a>
+      <a href="/papers/">Papers</a>
+      <a href="/contact/">Contact</a>
+      <a href="/auth/logout?next=/fel/">Sign out</a>
+    </nav>
+  </header>
+  <main class="dict-workspace">
+    <p class="fel-intro">You edit here. Agents <code>POST /api/fel/draft</code> for new draft senses and cannot change accepted definitions without a proposal you apply. The kernel checks unfolding. Not <code>physical_validation</code>.</p>
+    <div class="fel-toolbar">
+      <button class="btn primary" type="button" id="btnPublish">Publish</button>
+      <button class="btn" type="button" id="btnCheck">Check</button>
+      <button class="btn" type="button" id="btnAdd">Add sense</button>
+      <button class="btn" type="button" id="btnAddAxiom">Add axiom</button>
+      <button class="btn" type="button" id="btnReset">Reload seed</button>
+      <span class="fel-meta" id="saveStatus"></span>
+    </div>
+    <pre class="fel-diag" id="diag"></pre>
+    <p class="note" id="impact"></p>
+    <section class="fel-card">
+      <h2>Senses</h2>
+      <div id="defList" class="sense-list"></div>
+    </section>
+    <section class="fel-card" style="margin-top:1rem">
+      <h2>Axioms</h2>
+      <p class="note">Constraints that are not identities. Separate from definitions.</p>
+      <div id="axiomList" class="sense-list"></div>
+    </section>
+    <section class="fel-card" style="margin-top:1rem">
+      <h2>Agent proposals</h2>
+      <p class="note">Accepted-sense edits queued by <code>POST /api/fel/propose</code>. Apply or reject here.</p>
+      <div id="proposalList" class="sense-list"></div>
+    </section>
+  </main>
+  <script src="/js/fel-dict-edit.js"></script>
+</body>
+</html>

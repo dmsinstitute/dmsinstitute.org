@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FEL for LLMs · DMS Institute</title>
+  <meta name="description" content="How an LLM must use the FEL Precision Dictionary. Retrieve, propose, kernel-check. Not physical_validation.">
+  <link rel="stylesheet" href="/css/site.css">
+  <link rel="stylesheet" href="/css/fel.css">
+</head>
+<body class="fel-app dict-app">
+  <header class="top">
+    <a class="brand" href="/">DMS Institute</a>
+    <span class="ver">FEL</span>
+    <span class="ver">LLM</span>
+    <span class="spacer"></span>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/discover/">Discover</a>
+      <a href="/fel/">FEL</a>
+      <a href="/fel/llm/" aria-current="page">LLM</a>
+      <a href="/fel/edit/">Edit</a>
+      <a href="/papers/">Papers</a>
+      <a href="/contact/">Contact</a>
+    </nav>
+  </header>
+  <main class="dict-workspace">
+    <p class="dict-kicker">Contract</p>
+    <h1 class="dict-term">LLM</h1>
+    <p class="dict-def">You propose. The kernel decides. Latent English is not FEL English.</p>
+    <p>Prompting a current model to “use these definitions” is a lost cause as a forcing function. Under load it reverts to ordinary usage. The Lean split is the thing that works: retrieve the sense, write a proof or a draft, let a checker accept or reject. That checker is FEL Lean-English. It is not Lean 4, and it is not <code>physical_validation</code>.</p>
+    <h2>Must</h2>
+    <ul>
+      <li><code>GET /api/fel/instructions</code> then <code>GET /api/fel/definition/{term}</code> before using a term.</li>
+      <li>If a term has several senses and you cannot pick one, leave it ambiguous.</li>
+      <li>When an FEL definition exists, use it unless the user asks for ordinary usage.</li>
+      <li>Add new senses with <code>POST /api/fel/draft</code>, status <code>draft</code>.</li>
+      <li>Do not change an accepted definition via draft. <code>POST /api/fel/propose</code> instead, or use the human editor / a writer token.</li>
+      <li>Submit <code>POST /api/fel/kernel/check</code> before claiming a consequence. <code>sorry</code> stays visible and does not close.</li>
+    </ul>
+    <h2>Must not</h2>
+    <ul>
+      <li>Silently modify an accepted sense.</li>
+      <li>Treat chain-of-thought, expansion, or analogy as a kernel result.</li>
+      <li>Claim Lean 4 or physical validation.</li>
+      <li>Invent a missing definition and proceed as if it were accepted.</li>
+    </ul>
+    <h2>Write paths</h2>
+    <p>Humans use <a href="/fel/edit/">/fel/edit/</a> (Google). Agents use HTTP. Optional <code>Authorization: Bearer</code> with <code>FEL_WRITE_TOKEN</code> can publish and apply proposals. Drafts of new senses do not need it.</p>
+    <pre class="dict-expand">{
+  "entries": [{
+    "term": "experimentation",
+    "sense": 1,
+    "part_of_speech": "noun",
+    "definition": "an action that changes a variable and observes the resulting change",
+    "status": "draft"
+  }]
+}</pre>
+    <p class="note">POST that JSON to <code>/api/fel/draft</code>.</p>
+    <h2>Proof</h2>
+    <pre class="dict-expand">theorem learning_def : learning.1 ≡ identifying causal relations := by
+  unfold learning.1
+  rfl</pre>
+    <p class="note">POST <code>{"text": "..."}</code> to <code>/api/fel/kernel/check</code>. Unfolding is definitional equality. Instance tests are syntactic support. English negation is not in the kernel.</p>
+    <p><a href="/api/fel/instructions">Machine-readable instructions</a> · <a href="/api/fel/kernel">Kernel obligations</a> · <a href="/fel/">Dictionary</a></p>
+  </main>
+</body>
+</html>

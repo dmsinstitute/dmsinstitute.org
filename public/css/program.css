@@ -1,0 +1,97 @@
+/* Research program page. Builds on site.css tokens. */
+:root {
+  --s-tool: var(--ok);
+  --s-early: var(--select);
+  --s-theory: var(--warn);
+  --s-goal: var(--dim);
+}
+
+section.theory { max-width: 72ch; }
+section.theory p { color: var(--dim); font-size: 0.92rem; margin: 0 0 0.85rem; }
+section.theory strong, section.theory em { color: var(--text); }
+section.theory p.caveat {
+  color: var(--text);
+  border-left: 2px solid var(--s-theory);
+  padding-left: 0.8rem;
+}
+
+figure.diagram {
+  margin: 0;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1rem;
+}
+figure.diagram { overflow-x: auto; }
+figure.diagram svg { display: block; width: 100%; min-width: 600px; height: auto; }
+.edges path { fill: none; stroke: var(--line-strong); stroke-width: 1.5; }
+.edges path.goal-edge { stroke-dasharray: 4 4; }
+.arrowhead { fill: var(--line-strong); }
+.node rect { fill: var(--bg1); stroke: var(--line-strong); stroke-width: 1.5; }
+.node text { text-anchor: middle; font-family: var(--font); }
+.node .t1 { fill: var(--text); font-size: 16px; font-weight: 600; }
+.node .t2 { fill: var(--dim); font-size: 12.5px; }
+.node .t3 { font: 11px var(--mono); }
+.theory-node rect { stroke: var(--text); }
+.node.s-tool rect { stroke: var(--s-tool); }
+.node.s-tool .t3 { fill: var(--s-tool); }
+.node.s-early rect { stroke: var(--s-early); }
+.node.s-early .t3 { fill: var(--s-early); }
+.node.s-theory rect { stroke: var(--s-theory); }
+.node.s-theory .t3 { fill: var(--s-theory); }
+.node.s-goal rect { stroke: var(--s-goal); stroke-dasharray: 4 3; }
+.node.s-goal .t3 { fill: var(--s-goal); }
+
+figcaption { display: flex; flex-wrap: wrap; gap: 0.5rem 1.1rem; margin-top: 0.8rem; }
+.key { font: 0.7rem var(--mono); color: var(--dim); display: inline-flex; align-items: center; gap: 0.4rem; }
+.key::before { content: ""; width: 0.6rem; height: 0.6rem; border-radius: 2px; border: 1.5px solid currentColor; }
+.key.s-tool::before { color: var(--s-tool); }
+.key.s-early::before { color: var(--s-early); }
+.key.s-theory::before { color: var(--s-theory); }
+.key.s-goal::before { color: var(--s-goal); border-style: dashed; }
+
+.projects { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.9rem; }
+article.project {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.1rem 1.2rem 1.15rem;
+}
+article.project .row1 { display: flex; align-items: baseline; gap: 0.6rem; flex-wrap: wrap; margin-bottom: 0.5rem; }
+article.project h3 { margin: 0; font-size: 1.02rem; font-weight: 600; }
+.status {
+  font: 0.66rem var(--mono);
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  padding: 0 0.45rem;
+}
+.status.s-tool { color: var(--s-tool); }
+.status.s-early { color: var(--s-early); }
+.status.s-theory { color: var(--s-theory); }
+.status.s-goal { color: var(--s-goal); border-style: dashed; }
+article.project p { margin: 0 0 0.6rem; color: var(--dim); font-size: 0.86rem; }
+article.project ul.facts { margin: 0 0 0.7rem; padding-left: 1.1rem; color: var(--dim); font-size: 0.83rem; }
+article.project ul.facts li { margin: 0.2rem 0; }
+article.project p.next { color: var(--text); font-size: 0.83rem; }
+article.project p.next span {
+  font: 0.64rem var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--mute);
+  margin-right: 0.5rem;
+}
+article.project p.go { margin: 0; }
+article.project p.go a { color: var(--select); text-decoration: none; font-size: 0.82rem; }
+article.project p.go a:hover { text-decoration: underline; }
+
+@media (max-width: 640px) {
+  main.landing { padding: 1.8rem 1rem 2.4rem; }
+  .hero h1 { font-size: 1.6rem; }
+  figure.diagram { padding: 0.6rem; }
+}
+
+.shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 0.7rem; margin: 0.2rem 0 0.8rem; }
+.shots figure { margin: 0; }
+.shots img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: var(--radius); }
+.shots figcaption { color: var(--mute); font-size: 0.74rem; margin-top: 0.35rem; line-height: 1.4; }
+.home-shots { margin-top: 0.4rem; }

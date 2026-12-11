@@ -1,0 +1,71 @@
+module dms.institute.world
+
+# DMS Institute world model. Each block is a name, one English sentence, and
+# optional `a parent.` / `depends on` edges. The sentence is the definition;
+# it is not a DAG edge.
+
+primitive pattern:
+    A pattern is a primitive structure in the world model.
+
+primitive world_model:
+    A world model is a collection of causal relations, organized hierarchically from a small number of primitives into increasingly constrained derived concepts.
+    a pattern.
+
+primitive relational_effect:
+    A relational effect is a primitive of the world model.
+    a pattern.
+
+primitive causality:
+    Causality is a relational effect.
+    a relational_effect.
+
+primitive system:
+    A system is a bounded pattern that can send or receive a signal.
+    a pattern.
+
+primitive agent:
+    An agent is a system that acts toward a goal.
+    a system.
+
+primitive goal:
+    A goal is a desired state of a world model.
+    a pattern.
+
+primitive information:
+    Information is a distinction that can constrain a world model.
+    a pattern.
+
+primitive causal_relation:
+    A causal relation links a cause to an effect.
+    a causality.
+
+concept signal:
+    Signal is a causally effective change transmitted between systems.
+    a causality.
+    depends on system.
+
+concept sender_agent:
+    A sender agent is an agent that emits a signal.
+    an agent.
+
+concept receiver_agent:
+    A receiver agent is an agent that receives a signal.
+    an agent.
+
+concept communication:
+    Communication is a signal sent by a sender agent to a receiver agent to change the receiver's world model or behavior toward a goal of the sender.
+    a signal.
+    depends on sender_agent, receiver_agent.
+
+concept specified_information:
+    Specified information is information that has been selected toward a function.
+    an information.
+
+concept problem_solving:
+    Problem solving is using specified information to move a world model from a current state toward a goal.
+    a specified_information.
+    depends on goal.
+
+concept learning:
+    Learning is updating a world model from a causal relation.
+    a causal_relation.

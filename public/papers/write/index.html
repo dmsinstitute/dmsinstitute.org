@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Paper writer · DMS Institute</title>
+  <meta name="description" content="Write a draft in Markdown with TeX. Save puts it on the Papers list.">
+  <link rel="stylesheet" href="/css/site.css">
+  <link rel="stylesheet" href="/css/paper-writer.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.4/dist/katex.min.css" crossorigin="anonymous">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/">DMS Institute</a>
+    <span class="ver">writer</span>
+    <span class="spacer"></span>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/fel/">FEL</a>
+      <a href="/papers/" aria-current="page">Papers</a>
+      <a href="/contact/">Contact</a>
+      <a href="https://physide.org">PhysIDE</a>
+      <a href="/science/">Science</a>
+      <a href="/tools/">Tools</a>
+      <a href="/auth/logout">Sign out</a>
+    </nav>
+  </header>
+  <main class="writer-shell">
+    <div class="writer">
+      <aside class="writer-rail">
+        <h1>Drafts</h1>
+        <p>Same idea as Planner notes: Markdown in one pane, rendered TeX in the other. Save to Papers puts the current draft on the site Papers list at the page name below the title. Check Institute members only to hide it from the public list. Delete removes the site page as well as this local copy.</p>
+        <div class="btn-row">
+          <button class="btn primary" type="button" id="btnNew">New draft</button>
+        </div>
+        <div class="writer-list" id="paperList"></div>
+      </aside>
+      <section class="writer-pane">
+        <div class="writer-empty" id="emptyPane">
+          <h2>Write a draft</h2>
+          <p>New draft opens a Markdown page with <code>$x$</code> inline and <code>$$…$$</code> display math — the same delimiters as Planner notes. Working copies stay in this browser. <strong>Save to Papers</strong> writes the current draft onto the site Papers list. Edit the page name to choose the URL, for example <code>/papers/learning/</code>. Check Institute members only if the page should stay off the public list.</p>
+        </div>
+        <div id="editorPane" hidden>
+          <div class="writer-toolbar">
+            <input class="title" id="paperTitle" aria-label="Draft title" placeholder="Title">
+            <div class="view-toggle" role="group" aria-label="View">
+              <button class="btn" type="button" data-mode="edit">Edit</button>
+              <button class="btn active" type="button" data-mode="split">Split</button>
+              <button class="btn" type="button" data-mode="preview">Preview</button>
+            </div>
+            <span class="meta" id="saveStatus"></span>
+            <div class="writer-actions">
+              <button class="btn primary" type="button" id="btnSave">Save to Papers</button>
+              <button class="btn" type="button" id="btnMd" title="Download Markdown">.md</button>
+              <button class="btn" type="button" id="btnHtml" title="Download HTML">HTML</button>
+              <button class="btn" type="button" id="btnPrint">Print</button>
+              <button class="btn" type="button" id="btnDelete">Delete</button>
+            </div>
+          </div>
+          <label class="slug-row">
+            <span class="slug-prefix">/papers/</span>
+            <input id="paperSlug" aria-label="Page name" placeholder="page-name" spellcheck="false" autocomplete="off">
+            <span class="slug-suffix">/</span>
+          </label>
+          <label class="vis-row">
+            <input type="checkbox" id="paperInstituteOnly">
+            <span>Institute members only</span>
+          </label>
+          <div class="md-toolbar" role="toolbar" aria-label="Formatting">
+            <button class="btn" type="button" data-snip="H1" title="Heading 1">H1</button>
+            <button class="btn" type="button" data-snip="H2" title="Heading 2">H2</button>
+            <button class="btn" type="button" data-snip="H3" title="Heading 3">H3</button>
+            <button class="btn" type="button" data-snip="B" title="Bold">B</button>
+            <button class="btn" type="button" data-snip="I" title="Italic">I</button>
+            <button class="btn" type="button" data-snip="$" title="Inline TeX">$</button>
+            <button class="btn" type="button" data-snip="$$" title="Display TeX">$$</button>
+            <button class="btn" type="button" data-snip="•" title="Bullet">•</button>
+          </div>
+          <div class="writer-split" id="split">
+            <textarea id="paperBody" spellcheck="true" placeholder="Markdown. $x$ inline, $$…$$ displayed."></textarea>
+            <div class="writer-preview" id="paperPreview"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.18.4/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script src="/js/md-tex.js"></script>
+  <script src="/js/paper-writer.js"></script>
+</body>
+</html>

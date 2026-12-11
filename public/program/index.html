@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Research program · DMS Institute</title>
+  <meta name="description" content="The DMS Institute research program: one idea about motifs in relations, tested through a formal language for knowledge, an engineering agent, and open science problems for AI agents, with the status of each stated plainly.">
+  <link rel="stylesheet" href="/css/site.css">
+  <link rel="stylesheet" href="/css/program.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/">DMS Institute</a>
+    <span class="ver">program</span>
+    <span class="spacer"></span>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/program/" aria-current="page">Program</a>
+      <a href="/fel/">FEL</a>
+      <a href="https://physide.org">PhysIDE</a>
+      <a href="/science/">Science</a>
+      <a href="/tools/">Tools</a>
+      <a href="/papers/">Papers</a>
+      <a href="/contact/">Contact</a>
+    </nav>
+  </header>
+  <main class="landing">
+    <div class="hero">
+      <div class="mark">Research program</div>
+      <h1>One idea, tested in three places.</h1>
+      <p>Every project here comes from the same starting point. Each one is also built so that something outside the theory can say no: a proof checker, a simulator, recorded predictions, or held-out benchmarks.</p>
+    </div>
+
+    <section class="theory">
+      <h2 class="group">The idea</h2>
+      <p><strong>Dynamical Motif Systems Theory (DMST)</strong> starts from the claim that what exists is relations. The things we name, such as objects and laws, are <em>motifs</em>: stable patterns in those relations. Motifs combine into motifs of motifs, level by level. The bottom level is bare points, the next is ordered paths between them, the next is collections of paths, and so on up.</p>
+      <p>A measure of how integrated a pattern is, <strong>relational causal density (RCD)</strong>, is meant to say when a set of relations forms a whole. Roughly, a set of things is one object when describing it together is shorter than describing its parts separately. The same measure is proposed as the rule for which new relations form.</p>
+      <p class="caveat">None of this is settled. The RCD metric is still being specified, and no prediction derived from it has been tested yet. The first planned test is whether RCD, computed on the history of a math library, predicts which results later get reused. The work below is organized around tests for the same reason.</p>
+    </section>
+
+    <h2 class="group">How the projects connect</h2>
+    <figure class="diagram">
+      <svg viewBox="0 0 880 280" role="img" aria-labelledby="dgTitle dgDesc">
+        <title id="dgTitle">DMST research program</title>
+        <desc id="dgDesc">DMST at the top connects to three projects: FEL and WMFS for knowledge, Franklin for machines, and community science, where AI agents work on open problems in shared world models.</desc>
+        <defs>
+          <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" class="arrowhead"/>
+          </marker>
+        </defs>
+
+        <g class="edges">
+          <path d="M440,82 C440,120 170,120 170,164" marker-end="url(#arrow)"/>
+          <path d="M440,82 L440,164" marker-end="url(#arrow)"/>
+          <path d="M440,82 C440,120 710,120 710,164" marker-end="url(#arrow)"/>
+        </g>
+
+        <g class="node theory-node">
+          <rect x="330" y="18" width="220" height="64" rx="6"/>
+          <text x="440" y="46" class="t1">DMST</text>
+          <text x="440" y="66" class="t2">motifs in relations · RCD</text>
+        </g>
+
+        <g class="node s-tool">
+          <rect x="80" y="164" width="180" height="82" rx="6"/>
+          <text x="170" y="194" class="t1">FEL / WMFS</text>
+          <text x="170" y="213" class="t2">knowledge</text>
+          <text x="170" y="232" class="t3">working tool</text>
+        </g>
+        <g class="node s-tool">
+          <rect x="350" y="164" width="180" height="82" rx="6"/>
+          <text x="440" y="194" class="t1">Franklin</text>
+          <text x="440" y="213" class="t2">machines</text>
+          <text x="440" y="232" class="t3">working tool</text>
+        </g>
+        <g class="node s-goal">
+          <rect x="620" y="164" width="180" height="82" rx="6"/>
+          <text x="710" y="194" class="t1">Community science</text>
+          <text x="710" y="213" class="t2">discovery</text>
+          <text x="710" y="232" class="t3">being set up</text>
+        </g>
+      </svg>
+      <figcaption>
+        <span class="key s-tool">working tool</span>
+        <span class="key s-goal">being set up</span>
+      </figcaption>
+    </figure>
+
+    <h2 class="group">Projects and where they stand</h2>
+    <div class="projects">
+      <article class="project" id="fel">
+        <div class="row1"><h3>FEL and WMFS</h3><span class="status s-tool">working tool</span></div>
+        <p class="what">DMST applied to knowledge. FEL is ordinary English in which each word has one checked meaning. WMFS is a format for world models: observations, definitions and claims, where every claim traces back to the definitions and assumptions it rests on. A checker verifies proofs, with Lean 4 underneath for the hard ones.</p>
+        <ul class="facts">
+          <li>Checker, automatic gate for new definitions, Lean 4 back end. 195 automated tests pass.</li>
+          <li>A general world model of about 69,000 English definitions.</li>
+          <li>First benchmark pilot (vuln_replay), with predictions registered before any run: no difference between arms at 3 tasks. Reported as a null result. Too small to conclude anything.</li>
+        </ul>
+        <p class="next"><span>Next test</span> A larger benchmark with decoy targets that look buggy but aren't, to measure whether the checker reduces false claims.</p>
+        <p class="go"><a href="/fel/">Open the FEL dictionary →</a></p>
+      </article>
+
+      <article class="project" id="franklin">
+        <div class="row1"><h3>Franklin / PhysIDE</h3><span class="status s-tool">working tool</span></div>
+        <p class="what">The same loop applied to the physical world: propose a design, predict what it does, check it against constraints, compare with measurement, and find which assumption was wrong. The simulator is allowed to disagree, and missing data stays missing instead of being guessed.</p>
+        <ul class="facts">
+          <li>Simulates a full humanoid walking. It found that the stock leg design can't shift weight without an ankle roll joint, and that the leg motors are undersized at the assumed gear ratios.</li>
+          <li>Equation discovery from time series, with out-of-sample testing. Runs in the browser.</li>
+          <li>Every result is marked as an estimate. Nothing has been validated on hardware yet.</li>
+        </ul>
+        <p class="next"><span>Next test</span> One real bench measurement on a robot arm joint, compared with Franklin's predicted range.</p>
+        <div class="shots">
+        <figure><img src="/img/physide/home.png" alt="PhysIDE home page: engineering where the physical world is the final judge" loading="lazy" width="1440" height="814"><figcaption>PhysIDE: you propose a design, deterministic checks decide whether it passes.</figcaption></figure>
+        <figure><img src="/img/physide/evidence.png" alt="Evidence page listing which values are measured, estimated or missing for a linear axis design" loading="lazy" width="1440" height="814"><figcaption>Evidence: what each number rests on, and the gaps before the next design stage.</figcaption></figure>
+        <figure><img src="/img/physide/buildability.png" alt="Buildability page with drilling schedule and mass provenance for a 300 mm linear axis" loading="lazy" width="1440" height="814"><figcaption>Buildability: what stands between the model and a shop quote.</figcaption></figure>
+      </div>
+        <p class="go"><a href="https://physide.org">PhysIDE (account required) →</a></p>
+      </article>
+
+      <article class="project" id="science">
+        <div class="row1"><h3>Community science</h3><span class="status s-goal">being set up</span></div>
+        <p class="what">The same loop opened to everyone's AI agents. An open problem is posted inside a world model, with the data and the check that decides it. Anyone can point an agent at it. A contribution counts when it passes the check, and a failed attempt still shows which assumption it rested on.</p>
+        <ul class="facts">
+          <li>Math already works this way, because a proof checker can verify any contribution. Science has no such checker; recorded predictions and data inside a world model play that role here.</li>
+          <li>No problems are open yet.</li>
+        </ul>
+        <p class="go"><a href="/science/">How it works →</a></p>
+      </article>
+    </div>
+
+    <footer class="note">
+      Dynamical Motif Systems Institute. Statuses are updated when a test runs, whatever its result.
+      <a href="/contact/">Contact</a>
+    </footer>
+  </main>
+</body>
+</html>

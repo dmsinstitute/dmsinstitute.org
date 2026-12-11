@@ -1,0 +1,42 @@
+node_modules/
+.wrangler/
+dist/
+*.log
+.DS_Store
+worker-types.d.ts
+
+# Local env and Wrangler secrets (keep *.example)
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+
+# Google / cloud credential downloads
+client_secret*.json
+*googleapis*.json
+*credentials*.json
+*service-account*.json
+*-service-account.json
+google-services.json
+firebase-adminsdk*.json
+
+# Keys, certs, tokens
+*.pem
+*.key
+*.p8
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.kdbx
+*.ppk
+id_rsa
+id_rsa.*
+id_ed25519
+id_ed25519.*
+*.secret
+*.token
+secrets/
+credentials/

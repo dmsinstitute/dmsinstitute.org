@@ -1,0 +1,263 @@
+{
+  "schema": "dms.institute.fel_dictionary.v1",
+  "axioms": [
+    {
+      "id": "axiom.identification_distinguishes_alternatives",
+      "text": "identification of a causal relation requires information capable of distinguishing that relation from alternatives",
+      "status": "accepted"
+    }
+  ],
+  "entries": [
+    {
+      "id": "object.1",
+      "term": "object",
+      "sense": 1,
+      "part_of_speech": "noun",
+      "definition": "",
+      "primitive": true,
+      "status": "draft",
+      "version": 1,
+      "notes": "Undefined term. A distinct something that can stand in a relation."
+    },
+    {
+      "id": "relation.1",
+      "term": "relation",
+      "sense": 1,
+      "part_of_speech": "noun",
+      "definition": "",
+      "primitive": true,
+      "status": "draft",
+      "version": 1,
+      "notes": "Undefined term. A connection that holds between objects or systems."
+    },
+    {
+      "id": "change.1",
+      "term": "change",
+      "sense": 1,
+      "part_of_speech": "noun",
+      "definition": "",
+      "primitive": true,
+      "status": "draft",
+      "version": 1,
+      "notes": "Undefined term. A difference in a system across time."
+    },
+    {
+      "id": "information.1",
+      "term": "information",
+      "sense": 1,
+      "part_of_speech": "noun",
+      "definition": "",
+      "primitive": true,
+      "status": "draft",
+      "version": 1,
+      "notes": "Undefined term. That which can distinguish one state or relation from alternatives."
+    },
+    {
+      "id": "system.1",
+      "term": "system",
+      "sense": 1,
+      "part_of_speech": "noun",
+      "definition": "a set of objects and the relations among them",
+      "status": "draft",
+      "version": 1
+    },
+    {
+      "id": "state.1",
+      "term": "state",
+      "sense": 1,
+      "part_of_speech": "noun",
+      "definition": "condition of a system at a specified time",
+      "status": "accepted",
+      "version": 1,
+      "notes": "Specification example."
+    },
+    {
+      "id": "state.2",
+      "term": "state",
+      "sense": 2,
+      "part_of_speech": "noun",
+      "definition": "political organization governing a territory",
+      "status": "accepted",
+      "version": 1,
+      "notes": "Specification example. Ambiguity is multiple senses, not one varying definition."
+    },
+    {
+      "id": "state.3",
+      "term": "state",
+      "sense": 3,
+      "part_of_speech": "verb",
+      "definition": "to explicitly express information",
+      "status": "accepted",
+      "version": 1,
+      "notes": "Specification example."
+    },
+    {
+      "id": "signal.1",
+      "term": "signal",
+      "sense": 1,
+      "part_of_speech": "noun",
+      "definition": "information that a system can detect as a change",
+      "status": "draft",
+      "version": 1
+    },
+    {
+      "id": "cause.1",
+      "term": "cause",
+      "sense": 1,
+      "part_of_speech": "noun",
+      "definition": "a change in one system that produces a change in another system",
+      "status": "draft",
+      "version": 1
+    },
+    {
+      "id": "causal_relation.1",
+      "term": "causal relation",
+      "sense": 1,
+      "part_of_speech": "noun",
+      "definition": "relation in which a change in one system produces a change in another system",
+      "status": "accepted",
+      "version": 1,
+      "notes": "Specification example."
+    },
+    {
+      "id": "identify.1",
+      "term": "identify",
+      "sense": 1,
+      "part_of_speech": "verb",
+      "definition": "to distinguish a relation from alternatives using information",
+      "status": "draft",
+      "version": 1
+    },
+    {
+      "id": "agent.1",
+      "term": "agent",
+      "sense": 1,
+      "part_of_speech": "noun",
+      "definition": "a system that produces change",
+      "status": "draft",
+      "version": 1,
+      "notes": "Defined without goal so agent and goal do not form a definitional cycle."
+    },
+    {
+      "id": "goal.1",
+      "term": "goal",
+      "sense": 1,
+      "part_of_speech": "noun",
+      "definition": "a specified state of a system",
+      "status": "draft",
+      "version": 1
+    },
+    {
+      "id": "action.1",
+      "term": "action",
+      "sense": 1,
+      "part_of_speech": "noun",
+      "definition": "a change an agent produces in a system",
+      "status": "draft",
+      "version": 1
+    },
+    {
+      "id": "communication.1",
+      "term": "communication",
+      "sense": 1,
+      "part_of_speech": "noun",
+      "definition": "an action that produces a signal for another agent",
+      "status": "draft",
+      "version": 1
+    },
+    {
+      "id": "prediction.1",
+      "term": "prediction",
+      "sense": 1,
+      "part_of_speech": "noun",
+      "definition": "identifying a future state from a causal relation",
+      "status": "draft",
+      "version": 1
+    },
+    {
+      "id": "learning.1",
+      "term": "learning",
+      "sense": 1,
+      "part_of_speech": "noun",
+      "definition": "identifying causal relations",
+      "status": "accepted",
+      "version": 1,
+      "notes": "Specification example. Not a gloss of common usage.",
+      "examples": [
+        "Identifying that pressing a switch causes a light to turn on."
+      ],
+      "counterexamples": [
+        "Observing an unexplained correlation alone.",
+        "Memorizing a random sequence without identifying any causal relation."
+      ],
+      "tests": [
+        {
+          "case": "Observing an unexplained correlation alone",
+          "expects": "not_match"
+        },
+        {
+          "case": "Identifying that pressing a switch causes a light to turn on",
+          "expects": "match"
+        },
+        {
+          "case": "Memorizing a random sequence without identifying any causal relation",
+          "expects": "not_match"
+        }
+      ]
+    },
+    {
+      "id": "problem.1",
+      "term": "problem",
+      "sense": 1,
+      "part_of_speech": "noun",
+      "definition": "a difference between a current state and a goal",
+      "status": "draft",
+      "version": 1
+    },
+    {
+      "id": "problem_solving.1",
+      "term": "problem solving",
+      "sense": 1,
+      "part_of_speech": "noun",
+      "definition": "an action that changes a current state toward a goal",
+      "status": "draft",
+      "version": 1
+    },
+    {
+      "id": "knowledge.1",
+      "term": "knowledge",
+      "sense": 1,
+      "part_of_speech": "noun",
+      "definition": "identified causal relations that remain available for prediction",
+      "status": "draft",
+      "version": 1
+    },
+    {
+      "id": "intelligence.1",
+      "term": "intelligence",
+      "sense": 1,
+      "part_of_speech": "noun",
+      "definition": "the capacity of an agent for learning and problem solving",
+      "status": "draft",
+      "version": 1
+    },
+    {
+      "id": "reasoning.1",
+      "term": "reasoning",
+      "sense": 1,
+      "part_of_speech": "noun",
+      "definition": "identifying consequences of relations and states",
+      "status": "draft",
+      "version": 1
+    },
+    {
+      "id": "creativity.1",
+      "term": "creativity",
+      "sense": 1,
+      "part_of_speech": "noun",
+      "definition": "identifying a relation that was not previously identified",
+      "status": "draft",
+      "version": 1
+    }
+  ]
+}

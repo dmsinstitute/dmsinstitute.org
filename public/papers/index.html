@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Papers · DMS Institute</title>
+  <meta name="description" content="Papers from DMS Institute.">
+  <link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/">DMS Institute</a>
+    <span class="ver">papers</span>
+    <span class="spacer"></span>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/discover/">Discover</a>
+      <a href="/fel/">FEL</a>
+      <a href="/papers/" aria-current="page">Papers</a>
+      <a href="/contact/">Contact</a>
+      <a href="https://physide.org">PhysIDE</a>
+      <a href="/science/">Science</a>
+      <a href="/tools/">Tools</a>
+    </nav>
+  </header>
+  <main class="landing">
+    <div class="hero">
+      <div class="mark">Papers</div>
+      <h1>Papers.</h1>
+      <p>Public drafts are listed here. Institute papers appear after you sign in as a member.</p>
+    </div>
+
+    <h2 class="group">Write</h2>
+    <div class="cards">
+      <a class="card primary" href="/papers/write/">
+        <div class="row1"><h3>Paper writer</h3><span class="tag no">private</span></div>
+        <p>Markdown with TeX preview, same delimiters as Planner notes (<code>$x$</code>, <code>$$…$$</code>). Sign in with Google. Local drafts live in this browser until you save. Check Institute members only to keep a paper off the public list.</p>
+      </a>
+      <a class="card" id="newPaperCard" href="/papers/new/" hidden>
+        <div class="row1"><h3>New paper</h3><span class="tag no">signed in</span></div>
+        <p>Starts a blank page on this list.</p>
+      </a>
+    </div>
+
+    <h2 class="group">Drafts</h2>
+    <div class="cards" id="sitePapers">
+      <!--SITE_PAPERS-->
+    </div>
+  </main>
+  <script src="/js/papers-edit.js"></script>
+</body>
+</html>

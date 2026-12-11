@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Model Discovery · DMS Institute</title>
+  <meta name="description" content="Fit a driven linear-kernel model or sparse ODE/PDE in the browser. Files never leave this machine. physical_validation stays false.">
+  <link rel="stylesheet" href="/css/site.css">
+  <link rel="stylesheet" href="/css/discover.css">
+</head>
+<body class="discover-app">
+  <header class="top">
+    <a class="brand" href="/">DMS Institute</a>
+    <span class="ver">local engine</span>
+    <span class="spacer"></span>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/discover/" aria-current="page">Discover</a>
+      <a href="/fel/">FEL</a>
+      <a href="/papers/">Papers</a>
+      <a href="/contact/">Contact</a>
+      <a href="https://physide.org">PhysIDE</a>
+      <a href="/science/">Science</a>
+      <a href="/tools/">Tools</a>
+    </nav>
+  </header>
+  <main class="discover">
+    <div class="hero">
+      <div class="mark">Franklin Model Discovery</div>
+      <h1>Upload. Train. Test out of sample.</h1>
+      <p class="discover-intro">
+        Fit equations on a training file, freeze them, then score a held-out
+        slice or a second file. For driven systems that means an input drive
+        (envelope or bands) plus a response trace. The engine stays in this
+        tab. <code>physical_validation</code> stays false.
+        The research engine (Franklin <code>pa discover --benchmark failure-ladder</code>)
+        treats equation discovery as an open problem: SINDy / PDE-FIND / Weak
+        SINDy first, then constructed failures. This page is the in-browser
+        toy, not a latent-field solver.
+      </p>
+    </div>
+
+    <div class="local-banner">
+      <div>
+        <strong>Runs on this computer</strong>
+        <p>CSV and WAV stay in the browser. Files are never uploaded.</p>
+      </div>
+    </div>
+
+    <div class="tabs" role="tablist">
+      <button type="button" class="on" id="tabEngine" data-panel="engine">Run engine</button>
+      <button type="button" id="tabBench" data-panel="bench">Benchmarks</button>
+    </div>
+
+    <section id="panelEngine">
+      <div class="shell">
+        <div class="card">
+          <h2>1 · Train data</h2>
+          <p class="note">CSV with <code>t</code>, state/response columns, and optional drive columns (<code>envelope</code>, <code>band_*</code>). WAV becomes an RMS envelope on these timestamps. Files stay in this browser.</p>
+          <div class="drops">
+            <div class="drop" id="drop" tabindex="0">
+              <strong>Drop train CSV</strong>
+              or click to choose. Max about 6&nbsp;MB.
+              <input id="file" type="file" accept=".csv,text/csv,text/plain,.tsv" hidden>
+            </div>
+            <div class="drop" id="dropAudio" tabindex="0">
+              <strong>Train drive WAV</strong>
+              optional · RMS envelope
+              <input id="audio" type="file" accept="audio/*,.wav,.mp3,.ogg,.flac" hidden>
+            </div>
+          </div>
+          <div class="samples">
+            <button type="button" data-sample="driven_fir" data-oos="1">Driven FIR train+test</button>
+            <button type="button" data-sample="driven_fir">Driven FIR (kernel)</button>
+            <button type="button" data-sample="driven_leaky">Driven leaky ODE</button>
+            <button type="button" data-sample="driven_bands">Driven multi-band</button>
+            <button type="button" data-sample="oscillator">Oscillator</button>
+            <button type="button" data-sample="van_der_pol">Van der Pol</button>
+            <button type="button" data-sample="lotka_volterra">Lotka–Volterra</button>
+            <button type="button" data-sample="diffusion">Diffusion</button>
+            <button type="button" data-sample="burgers">Burgers</button>
+            <button type="button" data-sample="fisher_kpp">Fisher–KPP</button>
+          </div>
+          <textarea id="paste" placeholder="t,envelope,y&#10;0,0.1,0.02&#10;0.01,0.4,0.05"></textarea>
+          <div id="roles" class="roles"></div>
+          <div class="row">
+            <label class="field">backend
+              <select id="backend">
+                <option value="auto">auto (FIR kernel if a drive column exists)</option>
+                <option value="strf">FIR / kernel encoding</option>
+                <option value="driven_ode">driven ODE</option>
+                <option value="sparse_library">sparse library</option>
+                <option value="weak_sindy">Weak-SINDy</option>
+              </select>
+            </label>
+            <label class="field">train fraction
+              <input id="trainFrac" type="number" min="0.5" max="0.9" step="0.05" value="0.7">
+            </label>
+            <button type="button" class="run" id="run">Train equations</button>
+          </div>
+          <p class="empty" id="fileMeta">No training file loaded.</p>
+          <div class="preview" id="preview"></div>
+
+          <h2 class="step2">2 · Test out of sample</h2>
+          <p class="note">After training, either keep the held-out slice of the train file, or drop a second CSV. Equations stay frozen. Nothing is refit.</p>
+          <div class="drops">
+            <div class="drop" id="dropTest" tabindex="0">
+              <strong>Drop test CSV</strong>
+              optional second file
+              <input id="fileTest" type="file" accept=".csv,text/csv,text/plain,.tsv" hidden>
+            </div>
+            <div class="drop" id="dropTestAudio" tabindex="0">
+              <strong>Test drive WAV</strong>
+              optional
+              <input id="audioTest" type="file" accept="audio/*,.wav,.mp3,.ogg,.flac" hidden>
+            </div>
+          </div>
+          <div class="row">
+            <button type="button" class="run" id="testOos" disabled>Test out of sample</button>
+          </div>
+          <p class="empty" id="testMeta">No separate test file. Train will score the held-out slice of the training CSV.</p>
+        </div>
+
+        <div class="card">
+          <h2>Result</h2>
+          <p class="note" id="resultNote">Upload training data, train, then test. Grey is truth, blue is the frozen prediction.</p>
+          <div class="stats" id="stats"></div>
+          <div class="eqs" id="eqs"><span class="empty">—</span></div>
+          <p class="note spark-label" id="sparkLabel">Out-of-sample truth (grey) vs prediction (blue)</p>
+          <canvas class="spark" id="spark" width="720" height="140" aria-label="Held-out prediction"></canvas>
+          <p class="note spark-label">Temporal kernel (lag → coefficient)</p>
+          <canvas class="spark" id="kernel" width="720" height="140" aria-label="Temporal kernel"></canvas>
+          <div class="scroll">
+            <table class="grid" id="terms"></table>
+          </div>
+          <div class="alts" id="alts"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="panelBench" hidden>
+      <div class="card">
+        <h2>Gates</h2>
+        <p class="note">Synthetic benchmark plants only. Passing is not physical validation.</p>
+        <div class="row">
+          <button type="button" class="run" id="runDriven">Run driven-filter gate</button>
+          <button type="button" class="run" id="runSuite">Run v0.1 physics suite</button>
+          <button type="button" class="ghost" id="runRobust">Run robustness sweep</button>
+        </div>
+        <div class="stats" id="benchStats"></div>
+        <table class="grid" id="benchTable"></table>
+      </div>
+    </section>
+
+    <footer class="note">
+      Synthetic and in-browser equation-discovery demo only. Franklin / PhysIDE
+      runs a related loop in Python; this page does not call that server.
+    </footer>
+  </main>
+  <script src="/js/model-discovery.js"></script>
+  <script src="/js/discover-app.js"></script>
+</body>
+</html>

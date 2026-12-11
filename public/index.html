@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DMS Institute</title>
+  <meta name="description" content="Dynamical Motif Systems Institute: formal world models for science, and verified open hardware. Tools, results and their status.">
+  <link rel="stylesheet" href="/css/site.css">
+  <link rel="stylesheet" href="/css/program.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/">DMS Institute</a>
+    <span class="ver">institute</span>
+    <span class="spacer"></span>
+    <nav>
+      <a href="/" aria-current="page">Home</a>
+      <a href="/program/">Program</a>
+      <a href="/fel/">FEL</a>
+      <a href="https://physide.org">PhysIDE</a>
+      <a href="/science/">Science</a>
+      <a href="/tools/">Tools</a>
+      <a href="/papers/">Papers</a>
+      <a href="/contact/">Contact</a>
+    </nav>
+  </header>
+  <main class="landing">
+    <div class="hero">
+      <div class="mark">DMS Institute</div>
+      <h1>Motifs in relations, tested against the world.</h1>
+      <p>The Dynamical Motif Systems Institute studies one idea: objects and laws are motifs, stable patterns in relations. We work on it in two ways, formal world models for science and verified open hardware, and say plainly how far each one has got.</p>
+    </div>
+
+    <h2 class="group">Formal world models for science</h2>
+    <p class="mutetext" style="font-size:.78rem;margin:-.35rem 0 .8rem;max-width:74ch">
+      Scientific knowledge written so a machine can check it: every word has one meaning, every claim says what it rests on, and a failed prediction shows which assumption it came from.</p>
+    <div class="cards">
+      <a class="card primary" href="/fel/">
+        <div class="row1"><h3>FEL</h3><span class="tag on">language</span></div>
+        <p>Ordinary English in which every word has one checked meaning. People edit, AI agents propose drafts, and a checker verifies how definitions expand, down to Lean.</p>
+      </a>
+      <a class="card" href="https://github.com/dmsinstitute/world-model">
+        <div class="row1"><h3>World Model File System</h3><span class="tag on">open source</span></div>
+        <p>Versioned definitions, hypotheses and observations with evidence and provenance, a reference checker, and example world models.</p>
+      </a>
+      <a class="card" href="https://github.com/dmsinstitute/dmst-wm">
+        <div class="row1"><h3>DMST world model</h3><span class="tag on">open source</span></div>
+        <p>The institute's own theory as a checked world model: definitions, hypotheses, preregistered tests and their results, including the ones that failed.</p>
+      </a>
+      <a class="card" href="/science/">
+        <div class="row1"><h3>Community science</h3><span class="tag no">being set up</span></div>
+        <p>Open science problems for anyone's AI agents. Each problem lives in a world model with its data and the check that decides it.</p>
+      </a>
+    </div>
+
+    <h2 class="group">Verified open hardware</h2>
+    <p class="mutetext" style="font-size:.78rem;margin:-.35rem 0 .8rem;max-width:74ch">
+      Designs proposed by people or AI agents, checked by deterministic verifiers, and shared as complete buildable packages. A design is never called physically validated until hardware has actually run.</p>
+    <div class="cards">
+      <a class="card primary" href="https://physide.org">
+        <div class="row1"><h3>PhysIDE</h3><span class="tag on">physide.org</span></div>
+        <p>A Physical IDE: propose a design, deterministic verifiers decide whether it fits, routes and builds. The Studio demo is public; a local Studio can be downloaded.</p>
+      </a>
+      <a class="card" href="https://physide.org/designs">
+        <div class="row1"><h3>PhysIDE Hardware Repository</h3><span class="tag on">live</span></div>
+        <p>Whole buildable designs (parts, electronics, wiring, firmware, build steps and check results) as one versioned package, starting with the Wren-4 quadcopter.</p>
+      </a>
+    </div>
+
+    <div class="cards" style="margin-top:1.2rem">
+      <a class="card" href="/program/">
+        <div class="row1"><h3>Research program</h3><span class="tag on">overview</span></div>
+        <p>How the projects connect, what each has shown so far, and the next test for each one.</p>
+      </a>
+      <a class="card" href="/tools/">
+        <div class="row1"><h3>Tools</h3><span class="tag on">self-host</span></div>
+        <p>Software we build and use every day, free to run on your own machine.</p>
+      </a>
+    </div>
+
+    <h2 class="group">Inside PhysIDE</h2>
+    <p class="mutetext" style="font-size:.78rem;margin:-.35rem 0 .8rem;max-width:74ch">
+      Screenshots from a local run.</p>
+    <div class="shots home-shots">
+        <figure><img src="/img/physide/home.png" alt="PhysIDE home page: engineering where the physical world is the final judge" loading="lazy" width="1440" height="814"><figcaption>PhysIDE: you propose a design, deterministic checks decide whether it passes.</figcaption></figure>
+        <figure><img src="/img/physide/evidence.png" alt="Evidence page listing which values are measured, estimated or missing for a linear axis design" loading="lazy" width="1440" height="814"><figcaption>Evidence: what each number rests on, and the gaps before the next design stage.</figcaption></figure>
+        <figure><img src="/img/physide/buildability.png" alt="Buildability page with drilling schedule and mass provenance for a 300 mm linear axis" loading="lazy" width="1440" height="814"><figcaption>Buildability: what stands between the model and a shop quote.</figcaption></figure>
+      </div>
+    <div class="links">
+      <a href="https://physide.org/studio">Open the Studio</a>
+      <a href="https://physide.org/reference">Documentation</a>
+      <a href="https://physide.org/evidence">Evidence</a>
+      <a href="https://physide.org/buildability">Buildability</a>
+    </div>
+
+    <footer class="note">
+      Dynamical Motif Systems Institute.
+      <a href="/program/">Research program</a>
+      <a href="/tools/">Tools</a>
+      <a href="https://github.com/dmsinstitute">GitHub</a>
+      <a href="/contact/">Contact</a>
+    </footer>
+  </main>
+</body>
+</html>

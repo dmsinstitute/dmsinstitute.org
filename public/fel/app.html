@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FEL · DMS Institute</title>
+  <meta name="description" content="FEL Precision Dictionary: ordinary English with an authoritative sense. Not physical_validation.">
+  <link rel="stylesheet" href="/css/site.css">
+  <link rel="stylesheet" href="/css/fel.css">
+</head>
+<body class="fel-app dict-app">
+  <header class="top">
+    <a class="brand" href="/">DMS Institute</a>
+    <span class="ver">FEL</span>
+    <span class="ver" id="dictOk">—</span>
+    <span class="ver" id="dictOrigin">—</span>
+    <span class="ver" id="dictSha">sha —</span>
+    <span class="spacer"></span>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/discover/">Discover</a>
+      <a href="/fel/" aria-current="page">FEL</a>
+      <a href="/fel/llm/">LLM</a>
+      <a href="/papers/">Papers</a>
+      <a href="/contact/">Contact</a>
+      <a href="https://physide.org">PhysIDE</a>
+      <a href="/science/">Science</a>
+      <a href="/tools/">Tools</a>
+    </nav>
+  </header>
+  <main class="dict-workspace">
+    <p class="fel-intro">Ordinary English, one authoritative sense. You edit by hand; agents add draft senses. The Lean-English kernel checks unfolding — it is not Lean 4, and not <code>physical_validation</code>. Prompting a model to “use FEL” is not enough; retrieval plus the kernel is the forcing function.</p>
+    <form class="dict-search" id="searchForm" role="search">
+      <label class="sr-only" for="q">Search the dictionary</label>
+      <input id="q" name="q" type="search" placeholder="Search the dictionary" autocomplete="off" autofocus>
+      <button class="btn primary" type="submit">Search</button>
+    </form>
+    <p class="note" id="statusLine"></p>
+    <div id="indexView"></div>
+    <article id="entryView" hidden></article>
+  </main>
+  <script src="/js/fel-dict.js"></script>
+</body>
+</html>
