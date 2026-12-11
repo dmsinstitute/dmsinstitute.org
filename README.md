@@ -26,6 +26,20 @@ FEL is a precision dictionary: each sense has one authoritative definition. `dep
 
 Lean-English is a small kernel on the Worker: unfolding is definitional equality; `sorry` does not close; instance tests are syntactic support. It is **not Lean 4**. Prompting an LLM to keep FEL meanings is not a forcing function; retrieval plus the kernel is. Nothing here is `physical_validation`.
 
+## Community Science
+
+[`/science/`](public/science/index.html) links to the Problem Desk and
+the open [science world model](https://github.com/dmsinstitute/world-model/tree/main/OpenScience_WM).
+The desk is a static export from the FEL/WMFS checker. To regenerate it,
+clone `world-model` next to this repo and run the following from this checkout:
+
+```bash
+python3 ../world-model/tools/wmfs.py desk ../world-model/OpenScience_WM \
+  --html public/science/desk/index.html
+```
+
+Review the resulting HTML diff before committing the refreshed desk.
+
 ## Local development
 
 Run `npm ci` and `npm run dev`. The public FEL dictionary uses its bundled
